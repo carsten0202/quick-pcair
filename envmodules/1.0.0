@@ -1,0 +1,47 @@
+#%Module1.0#######################################################################
+#
+# Quick PC-AiR: A wrapper around GENESIS::PC-AiR
+#
+# Author:       Carsten Friis Rundsten
+# Date:         21/11/2024
+#
+#################################################################################
+
+#
+# Help messages
+
+proc ModulesHelp { } {
+   set name [file dirname [module-info name]]
+   set version [file tail [module-info name]]
+   puts stderr "\tLoads the ${name} version ${version} environment"
+   puts stderr "\tFor further information, use 'module display [module-info name]'"
+}
+
+proc ModulesDisplay { } {
+   puts stderr "\nA wrapper around the Principal Components Analysis in Related Samples (PC-AiR) algorithm from the GENESIS package"
+}
+
+
+#
+# Variables, Conflicts and Prereqs, Whatis
+
+set name [file dirname [module-info name]]
+set version [file tail [module-info name]]
+
+conflict "${name}"
+prereq "R/4.4.2"
+
+module-whatis "${name} ${version} - is a wrapper around the Principal Components Analysis in Related Samples (PC-AiR) algorithm from the GENESIS package."
+
+
+#
+# Modify environment variables
+
+set basedir "/projects/cbmr_shared/apps/modules/software/${name}/${version}"
+
+# Add bin to PATH
+prepend-path PATH "${basedir}/bin"
+
+# Add python lib to R_LIBS
+prepend-path R_LIBS "${basedir}/"
+
